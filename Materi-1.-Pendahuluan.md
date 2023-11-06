@@ -181,6 +181,7 @@ public class Method2
     }
 }
 ````
+
 ## Implementasi Program
 Berikut merupakan contoh dari penulisan OOP dalam bahasa Java :
 
