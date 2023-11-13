@@ -38,7 +38,7 @@ public class Main
         // pemberian nilai pada atribut objek 1
         mobil1.merek = "Pajero";
         mobil1.pemilik = "Hammam";
-        mobil1.harga = 7000000;
+        mobil1.harga = 700000000;
 
         // pemanggilan method
         System.out.println(mobil1.hidupkan_mobil());
@@ -46,5 +46,181 @@ public class Main
     }
 
     
+}
+````
+
+### Program Mengakses Objek
+````
+// pembuatan class mobil
+public class Mobil 
+{
+    // deklarasi atribut
+    String pemilik;
+    String merek;
+    int harga;
+
+    // pembuatan method dengan pengembalian nilai
+    String hidupkan_mobil()
+    {
+        return "Mesin mobil telah dihidupkan";
+    }
+
+    // pembuatan methon tanpa pengembalian nilai
+    void matikan_mobil()
+    {
+        System.out.println("Mesin mobil telah dimatikan");
+    }
+}
+
+// Main program
+public class Main 
+{
+    public static void main(String[] args)
+    {
+        // membuat 3 objek dari class mobil
+        Mobil mobil1 = new Mobil();
+        Mobil mobil2 = new Mobil();
+        Mobil mobil3 = new Mobil();
+
+        // Inisiliasi nilai setiap atribut
+        mobil1.pemilik = "Hammam";
+        mobil2.pemilik = "Agus";
+        mobil3.pemilik = "Joko";
+
+        mobil1.merek = "Pajero";
+        mobil2.merek = "Inova";
+        mobil3.merek = "Avanza";
+
+        mobil1.harga = 700000000;
+        mobil2.harga = 400000000;
+        mobil3.harga = 200000000;
+
+        // Pengaksesan object 1 dan methodnya
+        System.out.println("Pemilik : " + mobil1.pemilik);
+        System.out.println("Merek : " + mobil1.merek);
+        System.out.println("Harga : RP " + mobil1.harga);
+        System.out.println(mobil1.hidupkan_mobil());
+        mobil1.matikan_mobil();
+        System.out.print("\n");
+        
+        // Pengaksesan object 2 dan methodnya
+        System.out.println("Pemilik : " + mobil2.pemilik);
+        System.out.println("Merek : " + mobil2.merek);
+        System.out.println("Harga : RP " + mobil2.harga);
+        System.out.println(mobil2.hidupkan_mobil());
+        mobil2.matikan_mobil();
+        System.out.print("\n");
+
+        // Pengaksesan object 3 dan methodnya
+        System.out.println("Pemilik : " + mobil3.pemilik);
+        System.out.println("Merek : " + mobil3.merek);
+        System.out.println("Harga : RP " + mobil3.harga);
+        System.out.println(mobil3.hidupkan_mobil());
+        mobil3.matikan_mobil();
+        System.out.print("\n");
+    }
+}
+````
+
+Sebuah class dapat digunakan sebagai template untuk membuat banyak objek. Setiap objek bersifat saling terpisah namun tetap memiliki semua atribut dan method yang berasal dari class asal.
+
+### Program Lanjutan
+**CONTOH 1**
+````
+// Main program
+public class Game 
+{
+    public static void main(String[] args) 
+    {
+        // pembuatan objek
+        Player Player1 = new Player();
+
+        // Pengisian nilai atribut
+        Player1.nama_karakter = "Gojo Satoru";
+        Player1.speed = 200;
+        Player1.health_point = 0;
+
+        // memanggil method bernama run. Data atribut menggunakan data objek Player 1
+        Player1.run();
+
+        // kode program yang akan berjalan jika kondisi method game_over bernilai true
+        if (Player1.game_over()) 
+        {
+            System.out.println("GAME OVER !!!");
+        }
+    } 
+}
+
+// pembuatan class bernama Player
+public class Player 
+{
+    // deklarasi atribut
+    String nama_karakter;
+    int speed;
+    int health_point;
+
+    // method run tanpa pengembalian nilai
+    void run()
+    {
+        System.out.println(nama_karakter + " sedang berlari dari kejaran zombie");
+        System.out.println(nama_karakter + " belari dengan kecepatan " + speed);
+    }
+
+    // method game_over bertipe data boolean dengan pengembalian nilai yang bisa mereturnkan nilai true dan false.
+    boolean game_over()
+    {
+        if(health_point == 0) // pengecekan apakah health_poin = 0
+        return true; // jika health_poin = 0, maka akan direturnkan nilai true
+        return false; // jika health_poin != 0, maka akan direturnkan nilai False
+    }
+}
+````
+
+**CONTOH 2**
+````
+
+public class Game 
+{
+    public static void main(String[] args) 
+    {
+        Player Player1 = new Player();
+
+        Player1.nama_karakter = "Eren Yeager";
+        Player1.speed = 50;
+        Player1.health_point = 100;
+
+        Player1.run();
+
+        if (Player1.game_over()) 
+        {
+            System.out.println(Player1.nama_karakter + " dimakan Zombie!");
+        }
+    }
+}
+
+
+public class Player 
+{
+    String nama_karakter;
+    int speed;
+    int health_point;
+
+    void run()
+    {
+        System.out.println(nama_karakter + " Sedang berlari dikejar Zombie");
+        System.out.println(nama_karakter + " berlari dengan kecepatan " + speed);
+        
+        if (speed < 70)
+        {
+            health_point = 0;
+        }
+    }
+
+    boolean game_over()
+    {
+        if(health_point == 0)
+        return true;
+        return false;
+    }
 }
 ````
