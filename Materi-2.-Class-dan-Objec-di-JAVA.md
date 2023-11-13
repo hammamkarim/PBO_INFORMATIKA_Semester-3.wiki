@@ -1,4 +1,4 @@
-# Class dan Objec di JAVA
+# Class dan Object di JAVA
 
 ## Pendahuluan Class
 Class bertugas untuk mengumpulkan prosedur / fungsi dan variabel dalam satu tempat.Class adalah template, sedangkan object adalah realisasi dari template tersebut. Sebagai contoh ada class bernama hewan, maka class tersebut dapat direalisasikan dalam bentuk objek seperti Singa, Harimau, Kucing, dll. Sebuah objek dari class hewan akan memiliki seluruh ciri ciri dari class hewan, temasuk atribut dan methodnya.
@@ -334,6 +334,55 @@ class Public
     }
 }
 ````
+
+**PROTECTED**
+````
+// pembuatan class bernama protected
+public class Protected 
+{
+    // pembuatan atribut nama dengan modifier berjenis protected
+    protected String nama;
+
+    // pembuatan method dengan modifier public
+    public void atur_nama(String nama_baru)
+    {
+        this.nama = nama_baru; // objek yang dipanggil menggunakan method ini, maka nilai yang ada pada atribut nama akan diganti jadi nilai yang ada pada parameter method yaitu nama_baru.
+    }
+
+    // method untuk mengembalikan nilai yang ada pada atribut nama
+    public String display()
+    {
+        return this.nama;
+    }
+}
+````
+Atribut yang diberi modifier akses protected dapat diakses oleh kelas yang sama, kelas-kelas dalam paket yang sama, dan kelas-kelas turunan.
+
+**PRIVATE**
+````
+// pembuatan class bernama private
+class Private 
+{
+    // pembuatan atribut nama dengan modifier berjenis private
+    private String nama;
+
+    // pembuatan method dengan modifier public.
+    public void atur_nama(String nama_baru)
+    {
+        this.nama = nama_baru; // objek yang dipanggil menggunakan method ini, maka nilai yang ada pada atribut nama akan diganti jadi nilai yang ada pada parameter method yaitu nama_baru.
+    }
+
+    // method untuk mengembalikan nilai pada atribut nama
+    public String display()
+    {
+        return this.nama;
+    }
+}
+````
+Atribut yang diberi modifier private hanya dapat diakses secara langsung oleh metode-metode dalam kelas tersebut dan tidak bisa diakses secara langsung dari luar kelas.
+
+### Implementasi Modifier
+--- COOMING SOON ---
 
 
 
