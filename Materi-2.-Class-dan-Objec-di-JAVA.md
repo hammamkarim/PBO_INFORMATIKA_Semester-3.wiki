@@ -407,6 +407,115 @@ public class Main
 }
 ````
 
+## Encapsulation
+![image](https://github.com/hammamkarim/PBO_INFORMATIKA_Semester-3/assets/114963944/df8a597f-f4f4-4839-8446-6885c85c0f8b)
+
+Encapsulation adalah sebuah konsep dalam pemrograman berorientasi obejek yang berhubungan dengan pengelompokan data dan method yang beroperasi dalam satu unit yang disebut class. Tujuan dari encapsulation adalah untuk menyembunyikan operasi program didalam class tersebut dari luar dan hanya menunjukkan fungsionalitas yang diperlukan. Secara sederhana Enkapsulasi adalah cara untuk memastikan bahwa data "sensitif" disembunyikan dari pengguna.
+
+Sebagai contoh bayngkan class sebagai sebuah "kotak hitam" yang menyimpan data dan menyediakan method untuk berinteraksi dengan data tersebut. Dalam kotak hitam ini, data dan method yang terkait bersatu untuk membentuk suatu konsep atau objek. Pengguna dari objek tersebut hanya perlu tahu cara menggunakan metode yang disediakan oleh objek tersebut, tanpa perlu tahu bagaimana implementasi metode tersebut dilakukan atau bagaimana data disimpan.
+
+Adapun cara untuk menerapkan encapsulation adalah sebagai berikut :
+1. Atrtibut yang dimiliki sebuah class harus dideklarasikan dengan modifier private
+2. Buat method `get` dan `set publik` untuk mengakses dan memperbarui nilai private variabel
+3. metode set dan get bisa dibuat dengan membuat sebuah method didalam class bernama `setter` dan `getter`. Method setter dan getter adalah dua method yang tugasnya untuk mengambil dan mengisi data ke dalam objek.
+
+**Fungsi Encapsulation**
+1. Meningkatkan keamanan data
+2. Atribut dan method menjadi lebih mudah dikontrol
+3. Class bisa kita buat menjadi read-only dan write-only
+4. Menjadi lebih fleksibel, karena programm dapat mengubah sebagian dari kode tanpa harus takut akan berdampak pada kode yang lain.
+
+### Cara membuat Encapsulation
+````
+public class User
+{
+    // atribut harus menggunakan modifier private
+    private String username;
+    private String password;
+
+    // method setter untuk username dengan parameter
+    public void set_username(String username)
+    {
+        this.username = username;
+    }
+
+    // method getter untuk memngembalikan nilai yang ada didalam username
+    public String get_username()
+    {
+        return this.username;
+    }
+
+    // method setter untuk password dengan parameter
+    public void set_password(String password)
+    {
+        this.password = password;
+    }
+
+    // method getter untuk memngembalikan nilai yang ada didalam password
+    public String get_password()
+    {
+        return this.password;
+    }
+}
+````
+
+**Penjelasan**
+1. Method setter dan getter harus diberikan modifier public, karena method ini akan diakses dari luar class.
+2. Method setter tidak memiliki nilai kembalian void (kosong). Karena tugasnya hanya untuk mengisi data ke dalam atribut.
+3. Method getter memiliki nilai kembalian sesuai dengan tipe data yang akan diambil.
+
+### Implementasi
+````
+public class User
+{
+    // atribut harus menggunakan modifier private
+    private String username;
+    private String password;
+
+    // method setter untuk username dengan parameter
+    public void set_username(String username)
+    {
+        this.username = username;
+    }
+
+    // method getter untuk memngembalikan nilai yang ada didalam username
+    public String get_username()
+    {
+        return this.username;
+    }
+
+    // method setter untuk password dengan parameter
+    public void set_password(String password)
+    {
+        this.password = password;
+    }
+
+    // method getter untuk memngembalikan nilai yang ada didalam password
+    public String get_password()
+    {
+        return this.password;
+    }
+}
+
+
+public class Main 
+{
+    public static void main(String[] args) 
+    {
+        // pembuatan objek
+        User user1 = new User();
+
+        // menggunakan method setter
+        user1.set_username("HJK"); // nilai dari username diisi dengan data ini menggunakan argumen
+        user1.set_password("123456789"); // nilai dari username diisi dengan data ini menggunakan argumen
+
+        System.out.println("Usenrname : " + user1.get_username()); // memanggil nilai dari username yang sudah di returnkan oleh method get_username
+        System.out.println("Password : " + user1.get_password()); // memanggil nilai dari password yang sudah di returnkan oleh method get_password
+        
+    }
+}
+````
+
 
 
 
