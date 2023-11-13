@@ -224,3 +224,85 @@ public class Player
     }
 }
 ````
+
+
+## Constructor
+Contructor adalah sebuah method yang dijalankan secara otomatis pada saat sebuah objek dibuat. Pada java constructor dibuat dengan cara membuat sebuah method yang nama dari method tersebut sama dengan nama classnya. Sebagai contoh jika kita memiliki sebuah class benama mobil, maka nama dari method constructornya juga harus bernnama mobil. Sebuah constructor tidak mengembalikan nilai, sehingga tidak perlu menulis tipe data saat membuat construtor. Constructor juga harus memiliki hak akses public, yang apabila tidak ditulis dianggap public secara default.
+
+### Pembuatan Constructor
+````
+public class Mobil 
+{
+    // Pembuatan konstruktor yang berisi sebuah perintah
+    Mobil ()
+    {
+        System.out.println("Sebuah object telah berhasil dibuat");
+    }
+}
+
+
+public class Main 
+{
+    public static void main(String[] args) 
+    {
+        Mobil mobil1 = new Mobil();
+        Mobil mobil2 = new Mobil();
+        Mobil Mobil3 = new Mobil();
+    }
+}
+````
+
+### Operasi Constructor
+
+**Constructor Sebagai Tempat Inisialisasi atribut**
+````
+
+public class Mobil 
+{
+
+    // pembuatan constructor sekaligus mengisi atribut
+    Mobil()
+    {
+        String merek = "Pajero";
+        String pemilik = "Hammam";
+
+        System.out.println("Objek mobil dengan merek : " + merek + ", atas nama : " + pemilik + ", berhasil deibuat" );
+    }
+}
+
+
+public class Main 
+{
+    public static void main(String[] args) 
+    {
+        Mobil mobil1 = new Mobil();
+    }
+}
+````
+
+**Mengisi Constructor dengan Parameter/Argument**
+````
+
+public class Mobil 
+{
+
+    // membuat constructor sekaligus membuat atribut menggunakan parameter
+    Mobil(String merek, String pemilik)
+    {
+        System.out.println("Objek mobil dengan merek : " + merek + ", atas nama : " + pemilik + ", berhasil dibuat");
+    }
+}
+
+// main program
+public class Main 
+{
+    public static void main(String[] args) 
+    {
+        // Membaut objek sekaligus memberikan nilai pada setiap atribut menggunakan argumen
+        Mobil mobil1 = new Mobil("Pajero", "Hammam");
+        Mobil mobil2 = new Mobil("Inova", "Agus");
+        Mobil mobil3 = new Mobil("Avanza", "Joko");
+    }
+}
+````
+
