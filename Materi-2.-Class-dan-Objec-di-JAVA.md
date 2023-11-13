@@ -306,3 +306,35 @@ public class Main
 }
 ````
 
+## Modifiers
+Modifier dalam Java adalah syntax yang digunakan untuk mengubah sifat atau perilaku dari elemen program seperti kelas, metode, atau variabel. Modifiers memberikan informasi tambahan tentang bagaimana elemen tersebut dapat diakses, diwarisi, atau diubah. Secara umum ada 3 macam modifier yang digunakan dalam Java: public, private, dan protected. Apabila kita tidak menggunakan tiga kata kunci tersebut, maka member atau class itu tidak menggunakan modifier (no modifier). Masing-masing modifier akan menentukan di mana saja member bisa diakses. Berikut ini tabel jangkauan untuk masing-masing modifier:
+
+![image](https://github.com/hammamkarim/PBO_INFORMATIKA_Semester-3/assets/114963944/5b73c07f-3f64-4ec3-ae1d-854a0cf57421)
+
+**Keterangan**
+* Subclass artinya class anak;
+* World artinya seluruh package di aplikasi. 
+
+### Cara Membuat Modifier
+
+**PUBLIC**
+````
+
+class Public
+{
+    public String nama; // atribut nama dengan modifier public
+
+    // method ubah_nama dengan modifier public
+    // method ini digunakan untuk mengubah nilai dari atibut nama;
+    public void ubah_nama(String nama_baru)
+    {
+        // mengatur nilai atribut name dari objek saat ini ke nilai yang diberikan oleh parameter newName
+        this.nama = nama_baru; 
+        // "this" merujuk pada objek saat ini yang sedang diproses
+    }
+}
+````
+
+
+
+
