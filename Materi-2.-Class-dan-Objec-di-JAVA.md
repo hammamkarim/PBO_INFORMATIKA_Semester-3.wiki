@@ -384,6 +384,29 @@ Atribut yang diberi modifier private hanya dapat diakses secara langsung oleh me
 ### Implementasi Modifier
 --- COOMING SOON ---
 
+### Perintah Static
+Static adalah sebuah perintah khusus yang memungkinkan kita untuk mengakses sebuah atribut atau mthod tanpa melalui instansiasi objek, tapi cukup menulis nama classnya saja diikuti dengan nama fungsi staticnya. Perintah static bisa me return nilai.
+````
+public class Mobil 
+{
+    // ini adalah perintah static dengan tipe data berbentuk string
+    static String cek_info()
+    {
+        return "Mobil tersebut milik Hammam";
+    }
+}
+
+
+public class Main 
+{
+    public static void main(String[] args) 
+    {
+        // memanggil perintah statik dengan cara menulis nama classnya diikuti dengan nama fungsi staticnya
+        System.out.println(Mobil.cek_info());
+    }
+}
+````
+
 
 
 
