@@ -364,4 +364,9 @@ public class Main
 ````
 
 ## Polymorphism
-Polymorphism adalah fitur dalam pemrograman yang memungkinkan kita **menggunakan satu nama (nama method atau variabel) untuk beberapa hal yang berbeda**. Prinsip ini dimungkinkan untuk terjadi ketika kita punya banyak kelas yang berhubungan satu sama lain melalui prinsip inheritance. Dengan polymorphism, kita dapat melakukan satu tugas dengan banyak cara dan menggunakan suatu kelas dasar untuk mereferensikan objek yang dihasilkan dari kelas yang berbeda. 
+Polymorphism adalah fitur dalam pemrograman yang memungkinkan kita **menggunakan satu nama (nama method atau variabel) untuk beberapa hal yang berbeda**. Prinsip ini dimungkinkan untuk terjadi ketika kita punya banyak kelas yang berhubungan satu sama lain melalui prinsip inheritance. Dengan polymorphism, kita dapat melakukan satu tugas dengan banyak cara dan menggunakan suatu kelas dasar untuk mereferensikan objek yang dihasilkan dari kelas yang berbeda.
+
+Sebenarnya pada sub bab sebelumnya kita telah menerapkan polymorphism pada program inheritance yang telah dibuat. Pada program inheritence tersebut kita telah menerapkan **polymorphism by method overriding**, sebagai contoh pada method `methodMengajar()` yang ada di class `Guru`, `GuruMTK`, dan `GuruBIndo`. Pada method tersebut perintah yang dilakukan adalah satu tugas yang sama, tapi ojek melakukan dengan cara yang berbeda. Jika berbicara mengenai polymorphism, maka fungsi overriding dan overloading tidak akan pernah bisa telepas dari hal tersebut. Pembahasan lebih lanjut mengenai overiding dan overloading akan dibahas di BAB selanjutnya. Pada sub bab kali ini akan difokuskan pembahasan mengenai **polymorphism by variable**, disini kita akan bermain dengan reference variable.
+
+### Pembahasan Reference Variable
+### Implementasi Polymorphism
