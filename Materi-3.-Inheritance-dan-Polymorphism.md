@@ -372,6 +372,168 @@ Sebenarnya pada sub bab sebelumnya kita telah menerapkan polymorphism pada progr
 **Referenc Variabel** adlaah variabel yang digunakan untuk menyimpan alamat memori dari suatu objek. Dalam konteks OOP ketika sebuah objek dibuat dari suatu class, reference variabel akan menunjuk ke objek tersebut. Contoh sebagai berikut :
 
 `Human Manusia = new Human();`
-Pada kode tersebut kita mendeklarasikan sebuah **Reference Variabel**
+Pada kode tersebut kita mendeklarasikan sebuah **Reference Variabel** dengan bernama Manusia dengan tipe Human. Kode tesebut akan menghubungkan reference variabel ke objek baru dengan tipe data yang sama.
 
-### Implementasi Polymorphism
+Pada fungsi polymorphism, kita bisa mendeklarasikan reference variabel dengan tip yang berbeda dengan objek yang dibuat.
+
+### Implementasi Polymorphism (Polimorphism by Variable)
+
+**Contoh 1**
+
+**ProgrammingLanguage.java**
+````
+// Superclass
+public class ProgrammingLanguage 
+{
+    // deklarasi atribut
+    public boolean isCompiled;
+    public String paradigma;
+
+    // constructor pertama, menginisialisasi atribut dengan nilai default
+    public ProgrammingLanguage()
+    {
+        this.isCompiled = false; // atribut isCompiled diberi nilai awal false
+        this.paradigma = null; // atribut paradigma diberi nilai awal null
+    }
+
+    // constructor kedua (overloading)
+    public ProgrammingLanguage(boolean isCompiledParameter, String paradigmaParameter)
+    {
+        this.isCompiled = isCompiledParameter;
+        this.paradigma = paradigmaParameter;
+    }
+
+    // method display
+    public void display()
+    {
+        // program akan dijalankan jika atribut isCompiled bernilai false dan paradigma bernilai null
+        if (isCompiled == false && paradigma == null)
+        {
+            // Jika menggunakan constructor, maka akan dipanggil
+            System.out.println("Ini adalah bahasa pemrograman");
+        }
+        // kondisi selai if
+        // jika tidak menggunakan default constructor, maka akan dipanggil
+        else
+        {
+            
+            // ini adalah operator ternary yang digunakan untuk mebuat kode yang lebih singkat dlm menentukan nilai dari atrbut 'type' berdasar dari kondisi isCompiled
+            // isCompiled ? "compiled" : "interpreted"; adalah ekspresi ternary. Ini berarti, jika nilai dari isCompiled adalah true, maka ekspresi ini menghasilkan nilai "compiled". Jika isCompiled adalah false, maka ekspresi ini menghasilkan nilai "interpreted".
+            String type = isCompiled ? "compiled" : "interpreted";
+            System.out.println("Ini adalah " + type + " dan " + paradigma + " bahasa..."); // cetak output
+        }
+    }
+}
+````
+
+**C.java**
+````
+// sub class dari class ProgrammingLanguage
+public class C extends ProgrammingLanguage
+{
+    // inisialisasi atribut hasPointer dgn nilai true
+    public boolean hasPointer = true;
+
+    // constructor
+    public C()
+    {
+        // pemanggilan constructor dari superclass
+        // constructor otomatis dijalankan ketika membuat sebuah objek dari class C
+        // terdapat 2 argumen yang akan diteruskan ke superclass
+        super(true, "imperative");
+    }
+
+    // method display
+    public void display()
+    {
+        System.out.println("Ini adalah bahasa pemrogaman C");
+        super.display(); // memanggil method display dari superclass
+    }
+}
+````
+**Java.java**
+````
+// sub class dari class ProgrammingLanguage
+public class Java extends ProgrammingLanguage
+{
+    // inisialisasi atribut hasJVM dgn nilai true
+    public boolean hasJVM = true;
+
+    // construcotr
+    public Java()
+    {
+        // pemanggilan constructor dari superclass
+        // constructor otomatis dijalankan ketika membuat sebuah objek dari class Java
+        // terdapat 2 argumen yang akan diteruskan ke superclass
+        super(true, "object-oriented");
+    }
+
+    // method display
+    public void display()
+    {
+        System.out.println("Ini adalah pemrogaman bahasa java");
+        super.display(); // memanggil method display dari superclass
+    }
+}
+````
+**Python.java**
+````
+// subclass
+public class Python extends ProgrammingLanguage
+{
+    // inisialisasi atribut isLooselyTyped dgn nilai true
+    public boolean isLooselyTyped = true;
+
+    public Python()
+    {
+        // pemanggilan constructor dari superclass
+        // constructor otomatis dijalankan ketika membuat sebuah objek dari class Java
+        // terdapat 2 argumen yang akan diteruskan ke superclass
+        super(false, "OOP");
+    }
+
+    // method display
+    public void display()
+    {
+        System.out.println("Ini adalah bahasa pemrograman Python");
+        super.display();// memanggil method display yg ada di superclass
+    }
+}
+````
+
+**Main.java**
+````
+// Main program
+public class Main 
+{
+    public static void main(String[] args)
+    {
+        // membuat object baru dengan tipe yang sama dengan reference variable-nya
+        ProgrammingLanguage bahasaPemrograman = new ProgrammingLanguage();
+        bahasaPemrograman.display(); // memanggil method display yg ada di class ProgrammingLanguage untuk objek bahasaPemrograman
+
+        System.out.println();
+
+        // membuat object baru dengan tipe yang berbeda dengan reference variable-nya
+        ProgrammingLanguage bahasaC = new C();
+        bahasaC.display(); // memanggil method display yg ada di class C untuk objek bahasaC
+
+        System.out.println();
+
+        // membuat object baru dengan tipe yang berbeda dengan reference variable-nya
+        ProgrammingLanguage bahasaJava = new Java();
+        bahasaJava.display(); // memanggil method display yg ada di class Java untuk objek bahasaJava
+
+        System.out.println();
+
+        // membuat object baru dengan tipe yang berbeda dengan reference variable-nya
+        ProgrammingLanguage bahasaPython = new Python();
+        bahasaPython.display(); //memanggil method display yg ada di class Python untuk objek bahasaPython
+    }
+}
+````
+
+
+
+
+
