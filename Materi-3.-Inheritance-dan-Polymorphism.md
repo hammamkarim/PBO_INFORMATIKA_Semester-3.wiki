@@ -533,6 +533,189 @@ public class Main
 }
 ````
 
+Pada program tersebut, kita sedang melakukan **downcasting**, yaitu sebuah **typecasting** tetapi dari superclass menjadi subclass sehingga kita dapat mengakses methodnya.
+
+Namun, apa hubungannya dengan polymorphism?
+
+Coba lihat ketika prosedur display dipanggil. Outputnya akan berbeda-beda walaupun reference variable-nya sama. Output yang berbeda tersebut disebabkan oleh perbedaan object yang diinstansiasikan melalui downcasting.
+
+````
+ProgrammingLanguage bahasaC = new C();
+
+// akan memiliki implementasi method yang berbeda dengan
+
+ProgrammingLanguage bahasaJava = new Java();
+````
+
+Di sini, kita telah melakukan 1 tugas **(display)**, namun dengan banyak cara. **Inilah polymorphism**.
+
+
+**Contoh 2**
+
+**Hewan.java**
+````
+public class Hewan 
+{
+    // deklarasi atribut
+    public boolean perkembangbiakan;
+    public String suara;
+
+    // constructor 1, setting nilai default
+    public Hewan()
+    {
+        this.perkembangbiakan = false;
+        this.suara = null;
+    }
+
+    // constructor 2, overloading
+    public Hewan(boolean perkembangbiakanParameter, String suaraParameter)
+    {
+        this.perkembangbiakan = perkembangbiakanParameter;
+        this.suara = suaraParameter;
+    }
+
+    // method display
+    public void display()
+    {
+        if (perkembangbiakan == false && suara == null)
+        {
+            System.out.println("Data hewan belum ditambahkan.");
+        }
+        else
+        {
+            // operator ternary
+            String tipe = perkembangbiakan ? "Vivipar" : "Ovipar";
+            System.out.println("Suara hewan tersebut adalah : " + suara + ", dan berkembangbiak dengan cara : " + tipe);
+        }
+    }
+}
+````
+
+**Kambing.java**
+````
+public class Kambing extends Hewan
+{
+    public boolean kambing = true;
+
+    public Kambing()
+    {
+        // mengirimkan argumen ke supeclass
+        super(true, "mbeeeeeek !!!");
+    }
+
+    public void display()
+    {
+        System.out.println("Ini adalah Kambing");
+        // memanggil method yg ada di superclass
+        super.display();
+    }
+}
+````
+**Ayam.java**
+````
+public class Ayam extends Hewan
+{
+    public boolean ayam = true;
+
+    public Ayam()
+    {
+        super(false, "Ptokk ptoook !!!");
+    }
+
+    public void display()
+    {
+        System.out.println("Ini adalah ayam");
+        super.display();
+    }
+}
+````
+**Main.java**
+````
+public class Main 
+{
+    public static void main(String[] args)
+    {
+        Hewan hewan1 = new Hewan();
+        hewan1.display();
+
+        System.out.println();
+        
+        Hewan kambing1 = new Kambing();
+        kambing1.display();
+
+        System.out.println();
+
+        Hewan ayam1 = new Ayam();
+        ayam1.display();
+    }
+}
+````
+
+### Polymorphic List
+Polymorphic List merujuk pada struktur data lis dimana elemennya dapat memiliki tipe yg berbeda beda atau dapat merujuk pada objek-objek dari class yg berbeda-beda dan memiliki inheritance. polymorphism memungkinkan penggunaan objek dari kelas yang berbeda, yang memiliki metode-metode dengan nama yang sama, dalam satu struktur data.
+
+Sebagai contoh, kita memiliki kelas-kelas turunan seperti **Shape**, **Circle**, dan **Rectangle**, maka polymorphic list dapat berisi objek-objek dari ketiga kelas tersebut. Meskipun berbeda tipe, mereka dapat dimasukkan ke dalam list karena semuanya adalah turunan dari kelas Shape. Kemudian, kita dapat mengakses metode-metode yang didefinisikan dalam kelas Shape tanpa perlu tahu tipe spesifik dari setiap objek dalam list.
+
+**Contoh 1, Main.java pada contoh 1**
+````
+// Main program
+public class Main 
+{
+    public static void main(String[] args) 
+    {
+        // inisialisasi variabel untuk array dengan panjang = 4
+        int arrLength = 4;
+
+        // ProgrammingLanguage[]: deklarasi variabel dengan nama bahasaPemrograman yang merupakan sebuah array dari objek-objek yang bertipe ProgrammingLanguage
+        // bahasaPemrograman : adalah sebuah array yang dapat menyimpan objek dari kelas ProgrammingLanguage atau kelas turunannya.
+        // new ProgrammingLanguage[arrLength]:inisialisasi array dengan menggunakan kata kunci new, kita membuat sebuah array dari objek-objek kelas ProgrammingLanguage dengan panjang yang ditentukan oleh variabel arrLength
+        ProgrammingLanguage [] bahasaPemrograman = new ProgrammingLanguage[arrLength];
+        
+        // indeks array ke 0
+        bahasaPemrograman [0] = new ProgrammingLanguage();
+        // indeks array ke 1
+        bahasaPemrograman [1] = new C();
+        // indeks array ke 2
+        bahasaPemrograman [2] = new Java();
+        // indeks array ke 3
+        bahasaPemrograman [3] = new Python();
+
+        // penggunaan polymorphism dalam loop
+        for (int i = 0; i < arrLength; i ++)
+        {
+            // method display akan dipanggil dan digunakan untuk objek bahasaPemrograman ke-i
+            bahasaPemrograman[i].display();
+            System.out.println();
+        }
+    }
+}
+````
+
+**Contoh 2, Main.java pada contoh 2**
+````
+public class Main 
+{
+    public static void main(String[] args)
+    {
+        // inisialisasi panjang array
+        int array = 3;
+
+        // inisialisasi array dengan nama hewan bertipe Hewan. Panjang dari array diisi dengan nilai dai variabel array yaitu 3
+        Hewan hewan[] = new Hewan[array];
+
+        hewan[0] = new Hewan();
+        hewan[1] = new Kambing();
+        hewan[2] = new Ayam();
+
+        for (int i = 0; i < array; i++)
+        {
+            hewan[i].display();
+            System.out.println();
+        }
+    }
+}
+````
+
 
 
 
