@@ -3,8 +3,14 @@
 ## Syntax This
 Syntax `this` dalam konteks pemrograman bahasa JAVA digunakan untuk membantu membedakan atara variabel atribut dari class dengan parameter yang memiliki nama yang sama. Pengunaan `this` adalah untuk menyatakan variabel yang kita maksud adalah variabel yang ada di dalam class. Secara sederhana `this` digunakan sebagai referensi dari class itu sendiri (this artinya class itu sendiri). Sebagai catatan, syntax `this` tidak bisa digunakan pada Main class. Untuk lebih memahami konsep this bisa diperhatikan contoh codingan berikut :
 
+
 ![image](https://github.com/hammamkarim/PBO_INFORMATIKA_Semester-3/assets/114963944/56dd3f74-31ba-409a-9f59-2433f39ece8b)
 
+Bisa dilihat dalam code tersebut, atirbut `username` dalam method `set_username` menggunakan syntax `this`. Hal tersebut dilakukan untuk membedakan antara atribut `username` dari class tersebut dengan atribut `username` parameter
+
+Jika syntax `this` dihilangkan maka akan membuat komputer bingung, karena tidak tahu variabel `username` mana yang dimaksud, apakah variabel yang di class (`private String username`) ataukah variabel `username` yang ada di dalam parameter.
+
+Sebenarnya, penggunaan this tidak selalu diperlukan, terutama jika tidak ada ambiguitas nama variabel. Namun, dalam beberapa kasus, penggunaan this dapat meningkatkan kejelasan dan membantu pembacaan kode.
 
 ## Inheritance
 Inheritance atau bisa disebut juga hubungan pewarisan, adalah salah satu konsep OOP dimana suatu class dimungkinkan untuk mewarisi atribut dan method dari kelas lain. Dengan menggunakan inheritance kita dapat membuat sebuah hierarki class di mana class anak dapat menggunakan atau memodifikasi atribut dan method dari parent class. Adapun beberapa istilah dalam inheritance antara lain :
