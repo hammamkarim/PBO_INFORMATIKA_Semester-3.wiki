@@ -9,6 +9,8 @@ Overriding adalah sebuah konsep dimana sebuah **subclass** dapat melakukan sebua
 
 Pada gambar tersebut, terdapat **superclass** yang bernama `shape` dan memiliki subclass bernama `Circle` dan `Rectangle`. Child dari parent akan mendapatkan semua method dari parent (`class Shape`), kita dapa melakukan `override` pada method dari parent class yang telah dibuat sebelumnya. Berikut adalah contoh code program yang mengimplementasikan **overriding** :
 
+
+### Contoh 1
 `Shape.java`
 ````
 // super class
@@ -30,7 +32,7 @@ public class Shape
 }
 ````
 
-`Rentangle.java`
+`Rectangle.java`
 ````
 // subclasss
 public class Rectangle extends Shape
@@ -132,3 +134,144 @@ public class Main
     }
 }
 ````
+
+### Contoh 2
+
+`Shape.java`
+````
+public class Shape
+{
+    public void hitungLuas()
+    {
+        System.out.println("Menghitung Luas");
+    }
+
+    public int hitungKeliling()
+    {
+        System.out.println("Menghitung Keliling");
+        return 0;
+    }
+}
+````
+
+`Persegi.java`
+````
+public class Persegi extends Shape
+{
+    private int sisi;
+
+    Persegi(int sisiParameter)
+    {
+        this.sisi = sisiParameter;
+    }
+
+    @Override
+    public void hitungLuas()
+    {
+        System.out.println("Hitung Luas Persegi");
+        int luas = this.sisi * this.sisi;
+        System.out.println("Luas dari persegi dengan sisi " + sisi + " adalah " + luas);
+    }
+
+    @Override
+    public int hitungKeliling()
+    {
+        return this.sisi + this.sisi + this.sisi + this.sisi;
+    }
+}
+````
+
+`JajarGenjang.java`
+````
+public class JajarGenjang extends Shape
+{
+    private int alas;
+    private int tinggi;
+    private int sisiA;
+    private int sisiB;
+
+    public JajarGenjang(int alasParameter, int tinggiParameter, int sisiAParameter, int sisiBParameter)
+    {
+        this.alas = alasParameter;
+        this.tinggi = tinggiParameter;
+        this.sisiA = sisiAParameter;
+        this.sisiB = sisiBParameter;
+    }
+
+    @Override
+    public void hitungLuas()
+    {
+        System.out.println("Hitung Luas Jajar Genjang");
+        int luas =  this.alas * this.tinggi;
+        System.out.println("Luas dari Jajar Genjang dengan alas " + alas + " dan tinggi " + tinggi + " adalah " + luas );
+        System.out.println("Panjang sisi A = " + this.sisiA + " dan Panjang sisi B = " + this.sisiB + " , maka keliling nya adalah : ");
+    }
+
+    @Override
+    public int hitungKeliling()
+    {
+       return 2*(this.sisiA + this.sisiB) ;
+    }
+}
+````
+
+`Main.java`
+````
+public class Main
+{
+    public static void main(String[] args) 
+    {
+        Shape shapeList[] = new Shape[3];
+
+        shapeList[0] = new Shape();
+        shapeList[1] = new Persegi (15);
+        shapeList[2] = new JajarGenjang (10, 20, 15, 5);
+
+        for (Shape shapeLoop : shapeList)
+        {
+            shapeLoop.hitungLuas();
+            int keliling = shapeLoop.hitungKeliling();
+            System.out.println("Keliling : " + keliling);
+            System.out.println();
+        }
+    }
+}
+````
+
+## Overloading
+Dala konteks pemrograman bahasa java, overloading adalah sebuah kemampuan untuk membuat beberapa method atau constructor dengan nama yang sama dalam satu class. Overloading memungkinkan untuk memiliki beberapa versi dari method atau constructor tersebut tetapi dengan parameter berbeda. Secara sederhana Method overloading hanyalah penggunaan ulang nama method hanya saja berbeda daftar parameter-nya.
+
+Overloading dapat membuat kode program menjadi lebih efisien, karena overloading memungkinkan kita untuk menggunakan nama method yang sama untuk operasi yang mirip. Saat kita memanggil method atau construcor dengan nama yang sama, Java akan memilih implementasi yang sesuai berdasarkan jumlah dan tipe parameter yang diberikan. Sebagai tambahan informasi,  maksud dari parameter yang berbeda adalah jumlah parameter yang berbeda atau bisa juga pada perbedaan dalam tipe data parameter. Contoh seperti code berikut :
+
+````
+public void walk() {
+    System.out.println("Walking...");
+}
+
+public void walk(String name){
+    System.out.println(name + " " + "is walking");
+}
+
+public void walk(String name, int duration){
+    System.out.println(name + " " + "is walking for" + " " + duration + " " + "hours");
+}
+````
+
+Ketiga method di atas memiliki nama sama, namun dianggap sebagai 3 method yang berbeda karena memiliki daftar parameter yang berbeda. Inilah konsep overloading. Adapun untuk melakukan method overloading, beberapa hal ini harus diperhatikan:
+
+1. Boleh memiliki return type yang berbeda asalkan daftar parameternya berbeda.
+2. Tidak boleh hanya mengganti return type karena Java compiler akan menganggapnya sebagai method overriding. Jadi, daftar parameter harus berbeda
+3. Boleh memvariasikan access modifier di setiap overloaded methodnya
+4. **Constructor juga bisa di-overload** karena sejatinya constructor adalah method, hanya saja sedikit lebih spesial.
+
+**Apa itu return type ?**
+````
+public int tambahkanAngka(int a, int b) 
+{
+    return a + b;
+}
+````
+
+Pada contoh program tersebut, int adalah return type dari method fungsi tambahkanAngka, yang berarti metode ini diharapkan mengembalikan nilai bertipe integer.
+
+
