@@ -276,4 +276,121 @@ Pada contoh program tersebut, int adalah return type dari method fungsi tambahka
 
 ### Implementasi Overloading
 
+`Human.java`
+````
+public class Human
+{
+    // deklarasi atribut
+    public String name;
+    public int age;
+    public String email;
+
+    // constructor 1
+    public Human ()
+    {
+        // setting nilai awal atribut.
+        // object yang dibuat dengan menggunakan constructor ini nilainya akan otomatis disetting dengan nilai seperti dibawah ini
+        this.name = "unamed";
+        this.age = 0;
+        this.email = "example@gmail.com";
+    }
+
+    // overloaded pertama constructor 2
+    public Human(String nameParameter, int ageParameter)
+    {
+        this.name = nameParameter;
+        this.age = ageParameter;
+        this.email = "empty";
+    }
+
+    // overloaded kedua constructor 3
+    public Human(String nameParameter, int ageParameter, String emailParameter)
+    {
+        this.name = nameParameter;
+        this.age = ageParameter;
+        this.email = emailParameter;
+    }
+
+    // method 1
+    public void walk()
+    {
+        System.out.println(this.name + " " + "sedang berjalan");
+    }
+
+    // method 2
+    public String sendEmail(String receiver)
+    {
+        return "Email terkirim dari " + this.email + " ke " + receiver;
+    }
+
+    // overloaded pertama untuk method 1
+    public void walk(int duration)
+    {
+        System.out.println(this.name + " sedang berjalan selama " + duration + " jam");
+    }
+
+    // overloaded pertama untuk method 2
+    public void sendEmail(String receiver, String subject)
+    {
+        System.out.println("Email terkirim dari " + this.email + " ke" + receiver);
+        System.out.println("subject : " + subject);
+    }
+
+    // meng override fungsi method toString dari class bawaan JAVA yaitu class object
+    @Override
+    public String toString()
+    {
+        // mengembalikan nilai atribut Name, Age, dan email
+        return "Name\t: " + this.name + "\n" + "Age\t: " + this.age + "\n" + "Email\t: " + this.email;
+    }
+}
+````
+
+**Keterangan Tambahan**
+
+1. Method toString() adalah metode bawaan dalam bahasa pemrograman Java yang berasal dari kelas dasar Object
+2. Kelas Object sendiri memiliki beberapa metode bawaan yang dapat di-override oleh kelas anaknya, dan salah satunya adalah toString()
+3. Setiap kelas Java secara tidak langsung mewarisi dari kelas Object, sehingga dapat menggunakan atau mengganti metode-metode yang didefinisikan di kelas Object, termasuk metode toString()
+4. Tujuan utama metode toString() adalah memberikan representasi string yang dapat dibaca manusia dari objek tertentu
+5. Dalam praktiknya, metode toString() sering di-override oleh pengembang kelas untuk memberikan representasi yang lebih informatif dan sesuai dengan konteks kelas tersebut.
+
+`Main.java`
+````
+public class Main
+{
+    public static void main(String[] args)
+    {
+        // membuat objek bernama unamed dari class Human
+        Human unamed = new Human();
+        // memanggil method toString dari class Human
+        System.out.println(unamed.toString());
+
+        System.out.println();
+
+        // membuat objek bernama Agus dari class Human dengan mengirimkan dan menggunakan method yang dapat menerima 2 argumen yaitu agumen Name dan age
+        Human Agus = new Human("Agus Widodo", 40);
+        // memanggil method toString untuk objek Agus, method toString dipanggil untuk mendapatkan nilai argumen yang telah dikirimkan
+        System.out.println(Agus.toString());
+        // memanggil method walk untuk objek Agus yang tidak menerima arguman
+        Agus.walk();
+        // memanggil method walk yang bisa menerima 1 argumen untuk objek Agus
+        Agus.walk(3);
+
+        System.out.println();
+
+        // membuat objek bernama eko dari class Human dan menggunakan method yang dapat menerima 3 argumen yaitu Name, age, dan email
+        Human Eko = new Human("Eko Pramudi", 37, "ekoPramudi@gmail.com");
+        // memanggil method toString untuk objek Eko, method toString dipanggil untuk mendapatkan nilai argumen yang telah dikirimkan
+        System.out.println(Eko.toString());
+        // membuat variabel bernama ekoEmailSent yang diisi dengan value hasil pemanggilan dari objek Eko yang menggunakan method sendEmail
+        String ekoEmailSent = Eko.sendEmail("ekoPramudi@gmail.com");
+        // mencetak value yang ada didalam variabel ekoEmailSent
+        System.out.println(ekoEmailSent);
+        // memanggil method sendEmail yang dapat menerima 2 parameter yaitu receiver dan subject untuk objek Eko
+        Eko.sendEmail("contact@agusWidodo.online", "Mengirim email sederhana");
+
+    }
+}
+````
+
 
