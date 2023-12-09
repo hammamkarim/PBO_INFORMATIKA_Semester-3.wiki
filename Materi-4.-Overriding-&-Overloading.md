@@ -393,6 +393,93 @@ public class Main
 }
 ````
 
+### Implementasi Overloading V2
+
+`Hewan.java`
+````
+public class Hewan
+{
+    public String nama;
+    public String suara;
+    public int jumlahKaki;
+
+    public Hewan()
+    {
+        this.nama = "Data belum ditambahkan";
+        this.suara = "Data belum ditambahkan";
+        this.jumlahKaki = 0;
+    }
+
+    public Hewan (String namaParameter, int jumlahKakiParameter)
+    {
+        this.nama = namaParameter;
+        this.jumlahKaki = jumlahKakiParameter;
+        this.suara = "Data belum ditambahkan";
+    }
+
+    public Hewan (String namaParameter, int jumlahKakiParameter, String suaraParameter)
+    {
+        this.nama = namaParameter;
+        this.jumlahKaki = jumlahKakiParameter;
+        this.suara = suaraParameter;
+    }
+
+    public void bergerak()
+    {
+        System.out.println(this.nama + " sedang bergerak");
+    }
+
+    public void bergerak (String caraGerakParameter)
+    {
+        System.out.println(this.nama + " sedang bergerak dengan cara " + caraGerakParameter);
+    }
+
+    public String karakteristik(String habitat)
+    {
+        return this.nama + " hidup di " + habitat;
+    }
+
+    public void karakteristik (String jenisMakanan, String caraBerkembangbiak)
+    {
+        System.out.println(this.nama + " termasuk kedalam hewan " + jenisMakanan);
+        System.out.println("Berkembangbiak dengan cara " + caraBerkembangbiak);
+    }
+
+    @Override
+    public String toString()
+    {
+        return "Nama Hewan : " + this.nama + "\n" + "Suara : " + this.suara + "\n" + "Jumlah Kaki : " + this.jumlahKaki;
+    }
+}
+````
+
+`Main.java`
+````
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Hewan Hewan1 = new Hewan();
+        System.out.println(Hewan1.toString());
+
+        System.out.println();
+
+        Hewan Hewan2 = new Hewan("Burung", 2);
+        System.out.println(Hewan2.toString());
+        Hewan2.bergerak();
+        Hewan2.bergerak("Terbang");
+
+        System.out.println();
+
+        Hewan Hewan3 = new Hewan("Singa", 4, "Aaaauum");
+        System.out.println(Hewan3.toString());
+        Hewan3.karakteristik("Darat");
+        Hewan3.karakteristik("karnivora", "melahirkan");
+    }
+}
+
+````
+
 ## Latihan 
 
 ### Nomer 1
