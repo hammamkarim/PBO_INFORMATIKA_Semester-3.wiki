@@ -262,3 +262,106 @@ Jika method `namaHewan()` diubah menjadi method abstract, maka kita harus mendef
 
 # INTERFACE
 
+Interface mangacu pada sebuah konsep yang memungkinkan kita untuk mendefinisikan method tanpa memberikan implementasi konkretnya. Sebuah interface hanya berisi deklarasi method dan tidak memberikan implementasinya, implementasi method harus dilakukan oleh class yang mengimplementasikan interface tersebut.
+
+Secara sederhana interface digunakan untuk menentukan bentuk method, interface juga bisa digunakan untuk berbagi konstanta. Sebuah class dapat mengimplementasikan lebih dari satu interface. Penentu akses untuk definisi konstanta adalah `public static final`. Sedangkan penentuk akases untuk deklarasi abstract method adalah `public abstract`. Kedua penentu akses ini tidak harus dituliskan secara eksplisit dalam kode program karena Java akan menggunakan kedua penentu akses ini sebagai penentu akses default bila sekiranya tidak ditulis secara eksplisit.
+
+### Perbedaan Interface dengan Abstract Class
+1. Abstract class dapat mengandung abstract method maupun method tidak abstract, sedangkan interface hanya boleh mengandung abstract method saja.
+2. Abstract class dapat mendeklarasikan variabel instant, sedangkan interface hanya bisa mendeklarasikan konstanta
+3. Abstract Class digunakan oleh class lain menggunakan pewarisa `extends`, sedangkan interface diimplementasikan ke dalam suatu class menggunakan `implements`
+
+### Deklarasi Interface
+````
+public interface namaInterface 
+{
+    // definisi konstanta
+    // deklarasi abstract method
+}
+````
+### Penggunaan Interface
+````
+public class namaClassPengguna implements namaInterface
+{
+    // penggunaan konstanta
+    // pendefinisian method
+}
+````
+### Pewarisan Interface
+````
+public interface Interface_Y extends Interface_X {
+ //definisi konstanta
+ //deklarasi abstract method
+}
+````
+
+## Implementasi
+`Shape.java`
+````
+public interface Shape
+{
+    // definisi konstanta
+    public double PI = 3.14;
+
+    // deklarasi abstract method untuk menghitung luas
+    public double hitungLuas();
+
+    // deklarasi abstract method untuk menghitung keliling
+    public double hitungKeliling();
+}
+````
+`Lingkaran.java`
+````
+public class Lingkaran implements Shape 
+{
+    // atribut jari jari
+    public double jariJari;
+
+    // construktor
+    public Lingkaran(double jariJariParameter)
+    {
+        this.jariJari = jariJariParameter;
+    }
+
+    // implementasi method untuk menghitung luas
+    public double hitungLuas()
+    {
+        // menggunakan konstanta PI dari interface
+        return PI * Math.pow(this.jariJari, 2);
+    }
+
+    // implementasi method untuk menghitung keliling
+    public double hitungKeliling()
+    {
+        // menggunakan konstanta PI dari interface
+        return 2 * PI * this.jariJari;
+    }
+    
+}
+````
+`Main.java`
+````
+public class Main 
+{
+    public static void main(String[] args) 
+    {
+        Lingkaran Lingkaran1 = new Lingkaran(5.0);
+
+        double Luas = Lingkaran1.hitungLuas();
+        double Keliling = Lingkaran1.hitungKeliling();
+
+        System.out.println("Luas Lingkaran = " + Luas);
+        System.out.println("Keliling Lingkaran = " + Keliling);
+    }    
+}
+````
+
+**Keterangan Tambahan**
+
+Metode `Math.pow` adalah bagian dari kelas utilitas Math dalam paket `java.lang` yang disediakan oleh **Java Standard Library**. Kelas Math menyediakan sejumlah metode matematis statis untuk melakukan operasi-operasi matematis umum. Dalam konteks code tersebut, `Math.pow` digunakan untuk menghitung hasil pangkat dari suatu bilangan. 
+
+**Template Awal**
+
+`public static double pow(double base, double exponent)`
+
+
