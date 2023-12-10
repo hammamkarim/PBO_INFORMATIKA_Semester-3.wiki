@@ -17,4 +17,21 @@ abstract class Shape
 ````
 
 ### Deklarasi Abstract Class
+````
+public abstract class namaClassAbstract
+{
+    // deklarasi variabel dan abstract method
+    // definisi method tidak abstract
+}
+````
+
+### Penggunaan Abstract Class
+````
+public class namaClassPengguna extends namaClassAbstract 
+{
+    // penggunaan variabel dan method tidak abstract
+    // pendefinisian abstract method
+}
+````
 # INTERFACE
+
