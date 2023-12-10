@@ -57,18 +57,15 @@ public abstract class Hewan
 
 `Karnivora.java`
 ````
-public abstract class Hewan 
+public class Karnivora extends Hewan
 {
-    // deklarasi atribut bernama "nama"
-    public String nama;
+    String habitat;
 
-    // deklarasi abstract method
-    public abstract void habitatHewan();
-
-    public void namaHewan()
+    // pendefinisian abstract method
+    public void habitatHewan()
     {
-        System.out.println("\nMethod di dalam abstract class Hewan");
-        System.out.println("Nama Hewan : " + nama);
+        System.out.println("\nMethod di dalam class Karnivora");
+        System.out.println("Habitat Hewan : " + habitat);
     }
 }
 ````
@@ -92,6 +89,9 @@ public class Main
 
 **Penjelasan Tambahan**
 1. Apabila kita membuat suatu method di dalam sebuah abstrack classs maka method yang kita buat di abstract class tersebut harus didefinisikan kembali di subclass yang akan menggunakan abstract class tersebut. Sebagai contoh, pada contoh code program tersebut kita membuat sebuah method dalam abstract class `Hewan.java` bernama `habitatHewan()`, maka dalam subclass yang menggunakan abstract class tersebut `Karnivora.java` kita harus mendefinisikan method `habitatHewan()` tersebut
+
+**Latihan 1**
+Tunjukkan hasil kompilasi program dan berikan penjelasan singkat jika method namaHewan() diubah menjadi method abstract!
 
 # INTERFACE
 
